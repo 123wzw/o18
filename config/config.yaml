@@ -1,0 +1,64 @@
+system:
+  name: "NeRF-Defect-Detection"
+  version: "2.0.0"
+  device: "cuda"
+  jetson_mode: false
+  target_fps: 30
+
+acceleration:
+  enable_plenoctree: true
+  enable_preprocessing: true
+  plenoctree_depth: 8
+  plenoctree_threshold: 0.01
+  plenoctree_path: "checkpoints/plenoctree/tree.poct"
+
+preprocessing:
+  enable_illumination: true
+  illumination_method: "clahe"
+  enable_edge_detection: true
+  edge_low_threshold: 50
+  edge_high_threshold: 150
+  enable_roi_crop: true
+  roi_margin_ratio: 0.1
+
+camera:
+  num_cameras: 6
+  image_width: 640
+  image_height: 480
+  fps: 30
+  camera_ids: [0, 1, 2, 3, 4, 5]
+
+nerf:
+  batch_size: 4096
+  num_samples: 64
+  num_importance: 128
+  hidden_dim: 256
+  num_layers: 8
+  learning_rate: 5e-4
+  num_epochs: 1000
+  checkpoint_dir: "checkpoints/nerf"
+
+defect_detection:
+  threshold: 0.3
+  min_defect_size: 10
+  heatmap_alpha: 0.6
+  comparison_method: "difference"
+  output_dir: "output/defects"
+
+tensorrt:
+  enable: true
+  fp16: true
+  engine_path: "engines/nerf_engine.trt"
+  max_batch_size: 1
+
+ui:
+  window_title: "工业缺陷检测系统"
+  window_width: 1600
+  window_height: 900
+  show_heatmap: true
+  show_statistics: true
+  update_interval: 100
+
+logging:
+  level: "INFO"
+  log_file: "logs/system.log"
